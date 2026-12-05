@@ -1,0 +1,22 @@
+{
+  "volumes": [
+    {
+      "id": "pvc-7f3a",
+      "hostPath": "/var/lib/kubelet/pods/pod-uid-1/volumes/kubernetes.io~csi/pvc-7f3a/mount",
+      "propagation": "Bidirectional"
+    }
+  ],
+  "pods": [
+    { "name": "writer-0", "volume": "pvc-7f3a", "mountPoint": "/var/lib/data" },
+    { "name": "writer-1", "volume": "pvc-7f3a", "mountPoint": "/var/lib/data" }
+  ],
+  "events": [
+    { "type": "podStart", "pod": "writer-0" },
+    { "type": "subMount", "target": "writer-0", "path": "/var/lib/data/shard-1", "source": "/dev/sdb1" },
+    { "type": "subMount", "target": "writer-0", "path": "/var/lib/data/shard-1/journal", "source": "tmpfs" },
+    { "type": "podStart", "pod": "writer-1" },
+    { "type": "unmount", "target": "writer-0", "path": "/var/lib/data/shard-1", "fails": true },
+    { "type": "containerRestart", "pod": "writer-0" },
+    { "type": "volumeTeardown", "volume": "pvc-7f3a" }
+  ]
+}
